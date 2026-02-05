@@ -1,8 +1,10 @@
 const express = require('express');
-const { getAllLaunches } = require('./launches.controller');
+const { HttpGetAllLaunches, HttpAddNewLaunch, HttpAbortLaunch } = require('./launches.controller');
 
 const launchesRouter = express.Router();
 
-launchesRouter.get('/launches', getAllLaunches);
+launchesRouter.get('/', HttpGetAllLaunches);
+launchesRouter.post('/', HttpAddNewLaunch);
+launchesRouter.delete('/:id', HttpAbortLaunch);
 
 module.exports = launchesRouter;
